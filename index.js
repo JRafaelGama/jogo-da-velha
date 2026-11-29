@@ -20,6 +20,7 @@ scorePlayer1.textContent = `${player.player1.name}: ${player.player1.victoryCoun
 scorePlayer2.textContent = `${player.player2.name}: ${player.player2.victoryCount}`;
 
 let playerCurrent = document.querySelector("#nameCurrent");
+playerCurrent.classList.add("playerX");
 playerCurrent.textContent = namePlayer1;
 
 function registerWin(player) {
@@ -58,23 +59,23 @@ function toMark(ev) {
   }
   const column = ev.currentTarget;
 
+  if (lastColumn != null && column.dataset.value === "") {
+    lastColumn.dataset.value = "";
+    lastColumn.textContent = "";
+    lastColumn.classList.remove("playerX", "playerO");
+  }
+
   if (sectionTicTacToe.dataset.currentPlayer === "player1") {
-    if (lastColumn != null && column.dataset.value === "") {
-      lastColumn.dataset.value = "";
-      lastColumn.textContent = "";
-    }
     if (column.dataset.value === "") {
+      column.classList.add("playerX");
       column.textContent = "X";
       column.dataset.value = "X";
       lastColumn = column;
       move = true;
     }
   } else {
-    if (lastColumn != null && column.dataset.value === "") {
-      lastColumn.dataset.value = "";
-      lastColumn.textContent = "";
-    }
     if (column.dataset.value === "") {
+      column.classList.add("playerO");
       column.textContent = "O";
       column.dataset.value = "O";
       lastColumn = column;
@@ -90,22 +91,27 @@ function toMark(ev) {
     }
   }
 }
+
 btnNextPlay.addEventListener("click", () => {
   if (gameOver) {
     return;
   }
   if (sectionTicTacToe.dataset.currentPlayer === "player1" && move === true) {
+    playerCurrent.classList.remove("playerX", "playerO");
     sectionTicTacToe.dataset.currentPlayer = "player2";
     lastColumn = null;
     move = false;
+    playerCurrent.classList.add("playerO");
     playerCurrent.textContent = namePlayer2;
   } else if (
     sectionTicTacToe.dataset.currentPlayer === "player2" &&
     move === true
   ) {
+    playerCurrent.classList.remove("playerX", "playerO");
     sectionTicTacToe.dataset.currentPlayer = "player1";
     lastColumn = null;
     move = false;
+    playerCurrent.classList.add("playerX");
     playerCurrent.textContent = namePlayer1;
   }
 });
@@ -153,21 +159,26 @@ function gameCheck() {
   });
 
   if (draw) {
+    resultDiv.classList.add("resultDraw");
     return "Empate";
   }
 }
 
 function resetRound() {
   board.forEach((column) => {
+    column.classList.remove("playerX", "playerO");
     column.dataset.value = "";
     column.textContent = "";
   });
 
+  playerCurrent.classList.remove("playerX", "playerO");
   if (lastStartingPlayer === "player1") {
+    playerCurrent.classList.add("playerO");
     playerCurrent.textContent = namePlayer2;
     sectionTicTacToe.dataset.currentPlayer = "player2";
     lastStartingPlayer = "player2";
   } else {
+    playerCurrent.classList.add("playerX");
     playerCurrent.textContent = namePlayer1;
     sectionTicTacToe.dataset.currentPlayer = "player1";
     lastStartingPlayer = "player1";
@@ -182,6 +193,7 @@ function resetRound() {
   lastColumn = null;
   move = false;
   resultDiv.textContent = "";
+  resultDiv.classList.remove("resultDraw");
   gameOver = false;
 }
 
