@@ -2,14 +2,13 @@
 
 ![Preview do Jogo da Velha](./assets/preview.png)
 
-Um jogo da velha para dois jogadores...
 Um jogo da velha para dois jogadores, desenvolvido com **HTML, CSS e JavaScript puro**, como parte dos exercícios práticos da formação Full Stack JavaScript da OneBitCode.
 
 O projeto trabalha conceitos fundamentais de JavaScript, manipulação do DOM, eventos e controle de estado.
 
 ## ✨ Funcionalidades
 
-- 👥 **Dois jogadores:** inserção dos nomes através de prompts.
+- 👥 **Dois jogadores:** inserção dos nomes através de prompts
 - 🔄 **Controle de turnos:** o jogador atual é identificado na tela.
 - ❌ **Marcação dinâmica:** cada jogador utiliza X ou O conforme sua vez.
 - ↩️ **Correção de jogada:** é possível reposicionar a própria marca antes de passar a vez.
